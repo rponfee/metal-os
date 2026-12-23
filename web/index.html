@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metal OS: un Linux para jugar</title>
-<meta name="description" content="Metal OS es un sistema operativo para jugar, basado en Arch Linux. Mirá qué va a traer y cómo se va a instalar, paso a paso.">
-<meta name="theme-color" content="#0d0e11">
-<meta property="og:title" content="Metal OS: un Linux para jugar">
+<title>@NAME@: un Linux para jugar</title>
+<meta name="description" content="@NAME@ es un sistema operativo para jugar, basado en Arch Linux. Mirá qué va a traer y cómo se va a instalar, paso a paso.">
+<meta name="theme-color" content="@COLOR_NOCHE@">
+<meta property="og:title" content="@NAME@: un Linux para jugar">
 <meta property="og:description" content="Qué va a traer y cómo se va a instalar, paso a paso. En desarrollo.">
-<meta property="og:image" content="https://rponfee.github.io/metal-os/img/logo-fijo.png">
+<meta property="og:image" content="@HOME_URL@/img/logo-fijo.png">
 <link rel="icon" type="image/svg+xml" href="img/icono.svg">
 <style>
 @font-face { font-family: Fragua; src: url("data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmIPXNYAAACsAAAAYGNtYXAXaxjqAAABDAAAAsRnbHlmwW2PEAAAA9AAABP0aGVhZIg/g5UAABfEAAAANmhoZWEINgNWAAAX/AAAACRobXR4j1wAAAAAGCAAAADUbG9jYQAB4CgAABj0AAAA2G1heHAAOQAlAAAZzAAAACBuYW1lCtkiJwAAGewAAAC2cG9zdP+fADIAABqkAAAAIAAEAlgCvAAFAAACigJYAAAASwKKAlgAAAFeADIBLAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABNVE9TAEAAIAD6BEz/OAAABEwAyAAAAAEAAAAAAyADIAAAACAAAQAAAAEAAwABAAAADAAEArgAAACqAIAABgAqACAAIQAsAC0ALgAvADAAMQAyADMANAA1ADYANwA4ADkAOgA/AEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBhAGIAYwBkAGUAZgBnAGgAaQBqAGsAbABtAG4AbwBwAHEAcgBzAHQAdQB2AHcAeAB5AHoAoQC/AMEAyQDNANEA0wDaAOEA6QDtAPEA8wD6//8AAAAgACEALAAtAC4ALwAwADEAMgAzADQANQA2ADcAOAA5ADoAPwBBAEIAQwBEAEUARgBHAEgASQBKAEsATABNAE4ATwBQAFEAUgBTAFQAVQBWAFcAWABZAFoAYQBiAGMAZABlAGYAZwBoAGkAagBrAGwAbQBuAG8AcABxAHIAcwB0AHUAdgB3AHgAeQB6AKEAvwDBAMkAzQDRANMA2gDhAOkA7QDxAPMA+v///+H/4f/X/9f/1//X/9f/1//X/9f/1//X/9f/1//X/9f/1//T/9L/0v/S/9L/0v/S/9L/0v/S/9L/0v/S/9L/0v/S/9L/0v/S/9L/0v/S/9L/0v/S/9L/0v+y/7L/sv+y/7L/sv+y/7L/sv+y/7L/sv+y/7L/sv+y/7L/sv+y/7L/sv+y/7L/sv+y/7L/jP9v/27/Z/9k/2H/YP9a/07/R/9E/0H/QP86AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAH0AyAAAwAAAQEBAQAAAAAB9AAAAAADIAAA/OAAAAACAAAAAADIAyAAAwAHAAABAQEBAQEBAQAAAAAAyAAA/zgAAADIAAAAAADIAAD/OAEsAfQAAP4MAAEAAAAAASwBLAAHAAABAQEBAQEBAQAAAAAAZAAAAMgAAP+cAAAAAABkAAAAyAAA/zgAAP+cAAAAAQAAASwBkAH0AAMAAAEBAQEAAAAAAZAAAAEsAMgAAP84AAAAAQAAAAAAyADIAAMAAAEBAQEAAAAAAMgAAAAAAMgAAP84AAAAAgAAAAACWAMgAAMADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAAyAAAAAAAAABkAAAAZAAAAMgAAP+cAAD/nAAAAAAAyAAA/zgAyADIAAAAyAAAAMgAAP84AAD/OAAA/zgAAgAAAAACWAMgAAsADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAAAZAAAABkAAD/nAAA/nAAAABkAMgAAP84AGQCWAAAAGQAAP+cAAD9qAAA/5wAAABkAGQAAAGQAAAAAQAAAAABkAMgAAkAAAEBAQEBAQEBAQEAAAAAAGQAAABkAAAAyAAA/zgAAAH0AGQAAABkAAAAZAAA/OAAAAH0AAEAAAAAAlgDIAARAAABAQEBAQEBAQEBAQEBAQEBAQEAAAAAAGQAAAEsAAD+cAAAAfQAAABkAAD/nAAA/tQAAAGQAAAAAAGQAAAAZAAAAGQAAADIAAD/nAAA/tQAAP+cAAD/nAAA/zgAAQAAAAACWAMgABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAGQAAD/OAAAAMgAAP5wAAAB9AAAAGQAAP+cAAAAZAAA/5wAAAAAAMgAAABkAAAAyAAAAGQAAADIAAD/nAAA/zgAAP84AAD/OAAA/5wAAAABAAAAAAK8AyAADQAAAQEBAQEBAQEBAQEBAQEAAAAAAMgAAADIAAAAyAAAAGQAAP+cAAD/OAAAASwB9AAA/tQAAAEsAAD+1AAA/zgAAP7UAAABLAABAAAAAAJYAyAADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAABkAAA/nAAAAJYAAD+cAAAASwAAABkAAD/nAAAAAAAyAAAAGQAAAH0AAD/OAAA/5wAAP+cAAD+1AAA/5wAAAACAAAAAAJYAyAADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAAAZAAAP7UAAABLAAAAGQAAP+cAAD+cAAAAGQAyAAA/zgAZAJYAAAAZAAA/zgAAP+cAAD/nAAA/tQAAP+cAAAAZABkAAAAZAAAAAEAAAAAAlgDIAANAAABAQEBAQEBAQEBAQEBAQAAAAACWAAA/5wAAP+cAAD/OAAAAGQAAABkAAACWADIAAD+cAAA/5wAAP7UAAABkAAAAGQAAABkAAMAAAAAAlgDIAATABcAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAA/5wAAABkAAABkAAAAGQAAP+cAAAAZAAA/5wAAP5wAAAAZADIAAD/OAAAAMgAAP84AGQAyAAAAMgAAADIAAAAZAAA/5wAAP84AAD/OAAA/zgAAP+cAAAAZABkAAAAZAAAAMgAAABkAAAAAAACAAAAAAJYAyAADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAAAZAAAABkAAD/nAAA/nAAAAEsAAD+1AAAAGQAyAAA/zgBkAEsAAAAZAAA/5wAAP2oAAD/nAAAAMgAAABkAAAAZABkAAAAZAAAAAIAAABkAMgCvAADAAcAAAEBAQEBAQEBAAAAAADIAAD/OAAAAMgAAABkAMgAAP84AZAAyAAA/zgAAgAAAAACWAMgAAsADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAB9AAAAGQAAP+cAAD+1AAAAMgAAP84AAAAyAAAAlgAyAAA/5wAAP7UAAD/nAAAAMgAAABk/agAyAAA/zgAAgAAAAACvAMgAAsADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAAAfQAAABkAAD/OAAA/tQAAAAAASwAAP7UAAACvAAAAGQAAP+cAAD9RAAAAMgAAP84AZAAAADIAAAAAwAAAAACvAMgAAsADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAACWAAAAGQAAP+cAAAAZAAA/5wAAP5wASwAAP7UAAABLAAA/tQAAAMgAAD/nAAA/zgAAP84AAD/OAAA/5wAyAAAAGQAAADIAAAAZAAAAAAAAQAAAAACvAMgABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAABkAAAB9AAAAGQAAP84AAD+1AAAASwAAADIAAD/nAAA/gwAAABkAlgAAABkAAD/nAAA/zgAAABkAAD+cAAAAGQAAP84AAD/nAAAAGQAAAACAAAAAAK8AyAABwALAAABAQEBAQEBAQEBAQEAAAAAAlgAAABkAAD/nAAA/nABLAAA/tQAAAMgAAD/nAAA/agAAP+cAMgAAAGQAAAAAQAAAAACWAMgAAsAAAEBAQEBAQEBAQEBAQAAAAACWAAA/nAAAAEsAAD+1AAAAZAAAAAAAyAAAP84AAD/nAAA/zgAAP+cAAD/OAAAAAEAAAAAAlgDIAAJAAABAQEBAQEBAQEBAAAAAAJYAAD+cAAAASwAAP7UAAAAAAMgAAD/OAAA/5wAAP84AAD+1AABAAAAAAK8AyAAEQAAAQEBAQEBAQEBAQEBAQEBAQEBAAAAAABkAAACWAAA/gwAAAEsAAD/OAAAAZAAAP+cAAD+DAAAAGQCWAAAAGQAAP84AAD+cAAAAGQAAADIAAD+cAAA/5wAAABkAAEAAAAAArwDIAALAAABAQEBAQEBAQEBAQEAAAAAAMgAAAEsAAAAyAAA/zgAAP7UAAAAAAMgAAD+1AAAASwAAPzgAAABLAAA/tQAAAABAAAAAADIAyAAAwAAAQEBAQAAAAAAyAAAAAADIAAA/OAAAAABAAAAAAJYAyAACwAAAQEBAQEBAQEBAQEBAAAAAADIAAAAyAAAAMgAAP+cAAD+cAAAAGQAyAAA/5wAAAJYAAD9RAAA/5wAAABkAAAAAQAAAAACvAMgABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAMgAAABkAAAAZAAAAGQAAADIAAD/nAAA/5wAAABkAAAAZAAA/zgAAP+cAAD/nAAA/5wAAAAAAyAAAP7UAAAAZAAAAGQAAABkAAD/OAAA/5wAAP84AAD/nAAA/zgAAABkAAAAZAAAAGQAAP7UAAAAAQAAAAACWAMgAAUAAAEBAQEBAQAAAAAAyAAAAZAAAAAAAyAAAP2oAAD/OAABAAAAAAOEAyAAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAyAAAAGQAAABkAAAAZAAAAGQAAABkAAAAyAAA/zgAAP+cAAD/nAAA/5wAAP+cAAD/nAAAAAADIAAA/5wAAP+cAAD/nAAAAGQAAABkAAAAZAAA/OAAAAGQAAD/nAAA/5wAAABkAAAAZAAA/nAAAAABAAAAAAK8AyAAEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAMgAAABkAAAAZAAAAGQAAADIAAD/OAAA/5wAAP+cAAD/nAAAAAADIAAA/5wAAP+cAAD/nAAAASwAAPzgAAAAyAAAAGQAAABkAAD+cAAAAAIAAAAAArwDIAALAA8AAAEBAQEBAQEBAQEBAQEBAQEAAAAAAGQAAAH0AAAAZAAA/5wAAP4MAAAAZAEsAAD+1ABkAlgAAABkAAD/nAAA/agAAP+cAAAAZABkAAABkAAAAAIAAAAAArwDIAAJAA0AAAEBAQEBAQEBAQEBAQEBAAAAAAJYAAAAZAAA/5wAAP5wAAAAAAEsAAD+1AAAAyAAAP+cAAD+cAAA/5wAAP84AZAAAADIAAAAAAACAAAAAAK8AyAAEQAZAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAAAfQAAABkAAD/nAAAAGQAAP84AAD/nAAA/tQAAABkAGQAAABkAAAAZAAA/tQAZAJYAAAAZAAA/5wAAP4MAAD/nAAA/5wAAABkAAD/nAAAAGQAZAAAAMgAAP+cAAABLAAAAAAAAgAAAAACvAMgAA8AEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAlgAAABkAAD/nAAAAGQAAP84AAD/nAAA/zgAAAAAASwAAP7UAAADIAAA/5wAAP7UAAD/OAAA/zgAAABkAAAAZAAA/zgBkAAAAMgAAAABAAAAAAK8AyAAEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAfQAAP5wAAD/nAAAAGQAAAJYAAD+DAAAAZAAAABkAAD/nAAAAAAAyAAAAGQAAABkAAABLAAAAGQAAP84AAD/nAAA/5wAAP7UAAD/nAAAAAEAAAAAAyADIAAHAAABAQEBAQEBAQAAAAADIAAA/tQAAP84AAACWADIAAD/OAAA/agAAAJYAAAAAQAAAAACvAMgAAsAAAEBAQEBAQEBAQEBAQAAAAAAyAAAASwAAADIAAD/nAAA/gwAAABkArwAAP2oAAACWAAA/UQAAP+cAAAAZAAAAAEAAAAAArwDIAAXAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAMgAAABkAAAAZAAAAGQAAADIAAD/nAAA/5wAAP+cAAD/nAAA/5wAAP+cAAABLAH0AAD+cAAA/5wAAABkAAABkAAA/gwAAP+cAAD/nAAA/5wAAABkAAAAZAAAAGQAAAABAAAAAAOEAyAAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAyAAAAGQAAABkAAAAZAAAAGQAAABkAAAAyAAA/zgAAP+cAAD/nAAA/5wAAP+cAAD/nAAAAAADIAAA/nAAAABkAAAAZAAA/5wAAP+cAAABkAAA/OAAAABkAAAAZAAAAGQAAP+cAAD/nAAA/5wAAAABAAAAAAK8AyAAIwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAABkAAAAZAAA/5wAAP+cAAAAyAAAAGQAAABkAAAAZAAAAMgAAP+cAAD/nAAAAGQAAABkAAD/OAAA/5wAAP+cAAD/nAAAAAAAyAAAAGQAAADIAAAAZAAAAMgAAP+cAAD/nAAAAGQAAABkAAD/OAAA/5wAAP84AAD/nAAA/zgAAABkAAAAZAAA/5wAAP+cAAAAAQAAAAACWAMgAA8AAAEBAQEBAQEBAQEBAQEBAQEAAAAAAMgAAADIAAAAyAAA/5wAAP+cAAD/OAAA/5wAAAGQAZAAAP7UAAABLAAA/nAAAP+cAAD+1AAAASwAAABkAAAAAQAAAAACvAMgABUAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAGQAAABkAAAAZAAAAGQAAP5wAAACvAAA/5wAAP+cAAD/nAAAASwAAAAAAMgAAABkAAAAZAAAAGQAAABkAAAAyAAA/tQAAP+cAAD/nAAA/5wAAP84AAIAAAAAAMgDIAADAAcAAAEBAQEBAQEBAAAAAADIAAD/OAAAAMgAAAAAAfQAAP4MAlgAyAAA/zgAAgAAAAACWAMgAAsADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAAZAAAASwAAP84AAABkAAA/gwAAABkAAAAyAAAAGQBLAAAAGQAAP84AAD/nAAA/zgAAABkAfQAyAAA/zgAAwAAAAACvARMAAsADwAVAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAABkAAAB9AAAAGQAAP84AAD+1AAAAAABLAAA/tQAAAAAAGQAAADIAAAAAAK8AAAAZAAA/5wAAP1EAAAAyAAA/zgBkAAAAMgAAAEsAGQAAABkAAD/OAACAAAAAAJYBEwACwARAAABAQEBAQEBAQEBAQEBAQEBAQEAAAAAAlgAAP5wAAABLAAA/tQAAAGQAAD+cAAAAGQAAADIAAAAAAMgAAD/OAAA/5wAAP84AAD/nAAA/zgDhABkAAAAZAAA/zgAAAACAAAAAAEsBEwAAwAJAAABAQEBAQEBAQEBAAAAAADIAAD/OAAAAGQAAADIAAAAAAMgAAD84AOEAGQAAABkAAD/OAAAAAIAAAAAArwETAATACMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAyAAAAGQAAABkAAAAZAAAAMgAAP84AAD/nAAA/5wAAP+cAAD/OAAAAGQAAAEsAAAAZAAAAMgAAP+cAAD+1AAA/5wAAAAAAyAAAP+cAAD/nAAA/5wAAAEsAAD84AAAAMgAAABkAAAAZAAA/nADhABkAAAAZAAA/5wAAABkAAD/nAAA/5wAAABkAAD/nAADAAAAAAK8BEwACwAPABUAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAGQAAAH0AAAAZAAA/5wAAP4MAAAAZAEsAAD+1AAAAAAAZAAAAMgAAABkAlgAAABkAAD/nAAA/agAAP+cAAAAZABkAAABkAAAASwAZAAAAGQAAP84AAIAAAAAArwETAALABEAAAEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAyAAAASwAAADIAAD/nAAA/gwAAABkAAAAZAAAAMgAAABkArwAAP2oAAACWAAA/UQAAP+cAAAAZAMgAGQAAABkAAD/OAAAAAEAAAABAAAlQT5jXw889QADA+gAAAAAAAAAAAAAAAAAAAAAAAAAAAPoBEwAAAAIAAIAAQAAAAAAAQAABEz/OAAAA+gAAAAAA+gAAQAAAAAAAAAAAAAAAAAAADUCWAAAAfQAAAEsAAABkAAAAfQAAAEsAAACvAAAArwAAAH0AAACvAAAArwAAAMgAAACvAAAArwAAAK8AAACvAAAArwAAAEsAAACvAAAAyAAAAMgAAADIAAAAyAAAAK8AAACvAAAAyAAAAMgAAABLAAAArwAAAMgAAACvAAAA+gAAAMgAAADIAAAAyAAAAMgAAADIAAAAyAAAAOEAAADIAAAAyAAAAPoAAADIAAAArwAAAMgAAABLAAAArwAAAMgAAACvAAAASwAAAMgAAADIAAAAyAAAAAAAAAAAAAkAAAAJAAAAFwAAACUAAAAuAAAANwAAAE8AAABnAAAAdwAAAJEAAACuAAAAwwAAANsAAAD4AAABDQAAATUAAAFSAAABYAAAAXgAAAGQAAABrgAAAcsAAAHeAAAB8QAAAgEAAAIbAAACLgAAAjcAAAJKAAACcQAAAnwAAAKjAAACwAAAAtgAAALuAAADEwAAAzAAAANNAAADWwAAA24AAAOQAAADtwAAA+gAAAQAAAAEHwAABC0AAARFAAAEZQAABIAAAASRAAAEwgAABOIAAAT9AABAAAANQAkAAMAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABgBOAAMAAQQJAAEADAAAAAMAAQQJAAIADgAMAAMAAQQJAAMAEAAaAAMAAQQJAAQADAAqAAMAAQQJAAUAFgA2AAMAAQQJAAYAHABMAEYAcgBhAGcAdQBhAFIAZQBnAHUAbABhAHIARgByAGEAZwB1AGEAIAAxAEYAcgBhAGcAdQBhAFYAZQByAHMAaQBvAG4AIAAxAC4AMABGAHIAYQBnAHUAYQAtAFIAZQBnAHUAbABhAHIAAAADAAAAAAAA/5wAMgAAAAAAAAAAAAAAAAAAAAAAAAAA") format("truetype"); }
@@ -16,17 +16,17 @@
 /* Los colores salen del logo. Fragua es propia (brand/fuente) y se ve nítida en múltiplos de 10 px. */
 :root {
   color-scheme: dark;
-  --noche: #0d0e11;
-  --chapa: #15181c;
+  --noche: @COLOR_NOCHE@;
+  --chapa: @COLOR_FONDO@;
   --acero: #22272e;
   --borde: #3d4550;
-  --hueso: #efdcb0;
-  --texto: #f3ecdd;
+  --hueso: @COLOR_HUESO@;
+  --texto: @COLOR_TEXTO@;
   --gris: #b5bac2;
-  --fuego: #ff7a0a;
-  --llama: #ffb21a;
-  --brasa: #e0430c;
-  --sangre: #c9102a;
+  --fuego: @COLOR_ACENTO@;
+  --llama: @COLOR_LLAMA@;
+  --brasa: @COLOR_BRASA@;
+  --sangre: @COLOR_SANGRE@;
   --tinta: #16060a;
   --titulo: Fragua, "Noto Sans", system-ui, sans-serif;
   --mono: Hack, ui-monospace, "DejaVu Sans Mono", Consolas, monospace;
@@ -264,14 +264,14 @@ footer p { margin: 0 auto; }
     <a href="#instalar">Instalación</a>
     <a href="#trae" class="solo-ancho">Qué trae</a>
     <a href="#problemas">Problemas</a>
-    <a href="https://github.com/rponfee/metal-os" class="solo-ancho">Código</a>
+    <a href="@REPO_URL@" class="solo-ancho">Código</a>
   </nav>
   <button class="boton" id="pausa" type="button">Pausar</button>
 </div>
 
 <main>
 <header class="portada" id="inicio">
-  <h1 class="logo" role="img" aria-label="Metal OS"></h1>
+  <h1 class="logo" role="img" aria-label="@NAME@"></h1>
   <div class="menu">
     <h2>Un Linux para jugar</h2>
     <p>Basado en Arch. Está en desarrollo y todavía no se puede descargar.</p>
@@ -279,7 +279,7 @@ footer p { margin: 0 auto; }
       <li><a href="#instalar">Cómo se instala</a></li>
       <li><a href="#paso-1">¿Anda en mi PC?</a></li>
       <li><a href="#trae">Qué va a traer</a></li>
-      <li><a href="https://github.com/rponfee/metal-os">Ver el código</a></li>
+      <li><a href="@REPO_URL@">Ver el código</a></li>
     </ul>
   </div>
 </header>
@@ -304,7 +304,7 @@ footer p { margin: 0 auto; }
 <section class="losa" id="instalar">
   <h2>Instalación paso a paso</h2>
   <p class="bajada">Desde revisar la PC hasta abrir el primer juego, en 17 pasos.</p>
-  <p class="aviso"><strong>Así va a ser.</strong> Metal OS todavía no existe para descargar. Las pantallas son bocetos con datos de ejemplo y pueden cambiar.</p>
+  <p class="aviso"><strong>Así va a ser.</strong> @NAME@ todavía no existe para descargar. Las pantallas son bocetos con datos de ejemplo y pueden cambiar.</p>
 
   <div class="guia" id="guia">
     <div class="mecha" aria-hidden="true"><i></i><b></b></div>
@@ -367,8 +367,8 @@ footer p { margin: 0 auto; }
           <p>Corré el comando de tu sistema y compará el resultado con el <strong>SHA-256</strong> publicado. Si cambia una sola letra, borrala y bajala de nuevo.</p>
         </div>
         <div>
-          <figure class="orden"><figcaption>Windows, en PowerShell</figcaption><pre><code>Get-FileHash .\metal-os.iso</code></pre></figure>
-          <figure class="orden"><figcaption>Linux, en la terminal</figcaption><pre><code>sha256sum metal-os.iso</code></pre></figure>
+          <figure class="orden"><figcaption>Windows, en PowerShell</figcaption><pre><code>Get-FileHash .\@ISO_NAME@.iso</code></pre></figure>
+          <figure class="orden"><figcaption>Linux, en la terminal</figcaption><pre><code>sha256sum @ISO_NAME@.iso</code></pre></figure>
         </div>
       </li>
 
@@ -384,7 +384,7 @@ footer p { margin: 0 auto; }
           <p class="ojo">Revisá dos veces que esté elegido el USB. Se borra todo lo que tiene.</p>
         </div>
         <figure class="boceto" data-ver><figcaption><img src="img/icono.svg" alt="">Grabando el USB<span>Boceto</span></figcaption>
-          <div class="panta"><p>metal-os.iso → USB de 8 GB</p><div class="barra" style="margin-top:14px"><i></i></div><p>No lo saques hasta que diga «Listo».</p></div>
+          <div class="panta"><p>@ISO_NAME@.iso → USB de 8 GB</p><div class="barra" style="margin-top:14px"><i></i></div><p>No lo saques hasta que diga «Listo».</p></div>
         </figure>
       </li>
 
@@ -434,7 +434,7 @@ footer p { margin: 0 auto; }
           <p><strong>Probar</strong> lo usa desde el USB y no toca el disco. Sirve para ver si andan la pantalla, el sonido y el Wi-Fi.</p>
           <p>Abajo aparece un chequeo de tu PC. Si todo está bien, tocá <strong>Instalar</strong>. No hace falta internet.</p>
         </div>
-        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Bienvenido a Metal OS<span>Boceto</span></figcaption>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Bienvenido a @NAME@<span>Boceto</span></figcaption>
           <div class="panta">
             <div class="fila"><span class="ficha si"><b>Instalar</b>En este disco o en otro</span><span class="ficha"><b>Probar</b>No toca nada</span><span class="ficha"><b>Internet</b>Cable o Wi-Fi</span><span class="ficha"><b>Idioma</b>Español</span></div>
             <ul class="chequeo"><li>UEFI</li><li>16 GB de RAM</li><li>Placa de video</li><li>2 discos</li><li>Secure Boot apagado</li></ul>
@@ -496,15 +496,15 @@ footer p { margin: 0 auto; }
         <div class="dicho">
           <h3>Repartí el espacio</h3>
           <p>Mové el control y mirá cómo queda. Lo mínimo son 40 GB. Para jugar, pensá en 250 GB o más.</p>
-          <p>Metal OS crea dos particiones propias: 4 GB para arrancar y el resto para el sistema. No usa la partición de arranque de Windows.</p>
+          <p>@NAME@ crea dos particiones propias: 4 GB para arrancar y el resto para el sistema. No usa la partición de arranque de Windows.</p>
           <p>En modo manual, un botón arma este mismo reparto.</p>
         </div>
-        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">¿Cuánto le das a Metal OS?<span>Boceto</span></figcaption>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">¿Cuánto le das a @NAME@?<span>Boceto</span></figcaption>
           <div class="panta">
             <span>Antes</span><div class="disco"><i class="w" style="flex-grow:1">Windows, 1.000 GB</i></div>
-            <p>Después</p><div class="disco"><i class="w" id="r-w" style="flex-grow:750">Windows</i><i class="m" id="r-m" style="flex-grow:250">Metal OS</i></div>
-            <input type="range" id="reparto" min="40" max="517" value="250" aria-label="Gigas para Metal OS">
-            <p id="r-dice">Windows pasa de 1.000 a 750 GB. Metal OS usa 250 GB: 4 para arrancar y 246 para el sistema.</p>
+            <p>Después</p><div class="disco"><i class="w" id="r-w" style="flex-grow:750">Windows</i><i class="m" id="r-m" style="flex-grow:250">@NAME@</i></div>
+            <input type="range" id="reparto" min="40" max="517" value="250" aria-label="Gigas para @NAME@">
+            <p id="r-dice">Windows pasa de 1.000 a 750 GB. @NAME@ usa 250 GB: 4 para arrancar y 246 para el sistema.</p>
           </div>
         </figure>
       </li>
@@ -539,7 +539,7 @@ footer p { margin: 0 auto; }
           <div class="panta">
             <ul class="tareas">
               <li id="res-1">SSD NVMe 1: Windows se achica de 1.000 a 750 GB.</li>
-              <li>Se crean 2 particiones para Metal OS.</li>
+              <li>Se crean 2 particiones para @NAME@.</li>
               <li><strong>No se borra ninguna partición.</strong></li>
               <li>SSD SATA 2: no se toca.</li>
             </ul>
@@ -568,11 +568,11 @@ footer p { margin: 0 auto; }
         <span class="num" aria-hidden="true">16</span>
         <div class="dicho">
           <h3>Elegí con qué arrancar</h3>
-          <p>Al prender aparece este menú. Si no tocás nada, entra a Metal OS.</p>
+          <p>Al prender aparece este menú. Si no tocás nada, entra a @NAME@.</p>
           <p>El de rescate usa otro kernel, por si el principal falla. Las copias anteriores te devuelven el sistema como estaba antes de un cambio.</p>
         </div>
         <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Menú de arranque<span>Boceto</span></figcaption>
-          <div class="panta arranque"><div>Metal OS</div><div>Metal OS, rescate</div><div>Copias anteriores</div><div>Windows</div></div>
+          <div class="panta arranque"><div>@NAME@</div><div>@NAME@, rescate</div><div>Copias anteriores</div><div>Windows</div></div>
         </figure>
       </li>
 
@@ -593,9 +593,9 @@ footer p { margin: 0 auto; }
         </div>
         <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Tu estilo<span>Boceto</span></figcaption>
           <div class="panta">
-            <div class="escritorio" id="escritorio" data-e="Metal" aria-hidden="true"><i class="e-v1"></i><i class="e-v2"></i><i class="e-p2"></i><i class="e-p1"></i><i class="e-ap"></i></div>
+            <div class="escritorio" id="escritorio" data-e="@NAME_SHORT@" aria-hidden="true"><i class="e-v1"></i><i class="e-v2"></i><i class="e-p2"></i><i class="e-p1"></i><i class="e-ap"></i></div>
             <div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo del escritorio">
-              <label class="ficha"><input type="radio" name="estilo" value="Metal" checked>Metal</label>
+              <label class="ficha"><input type="radio" name="estilo" value="@NAME_SHORT@" checked>@NAME_SHORT@</label>
               <label class="ficha"><input type="radio" name="estilo" value="Clásico">Clásico</label>
               <label class="ficha"><input type="radio" name="estilo" value="Dock">Dock</label>
               <label class="ficha"><input type="radio" name="estilo" value="Mosaico">Mosaico</label>
@@ -618,22 +618,22 @@ footer p { margin: 0 auto; }
   <div style="margin-top:32px">
     <details><summary>El USB no aparece en el menú de arranque</summary><p>Revisá que Secure Boot esté apagado y que CSM o Legacy también. Probá otro puerto, mejor uno de atrás de la PC. Si sigue igual, grabalo de nuevo.</p></details>
     <details><summary>Windows me pide una clave de BitLocker</summary><p>Es normal después de cambiar la BIOS. Escribí la clave que anotaste en el paso 2. Está en tu <a href="https://account.microsoft.com/devices/recoverykey">cuenta de Microsoft</a>.</p></details>
-    <details><summary>Prende directo en Windows</summary><p>Tocá la tecla del menú de arranque del paso 7 y elegí Metal OS. Para dejarlo fijo, ponelo primero en el orden de arranque de la BIOS. Una actualización de Windows puede cambiar ese orden.</p></details>
-    <details><summary>La pantalla queda negra al arrancar</summary><p>Esperá un minuto. Si no cambia, reiniciá y elegí «Metal OS, rescate» en el menú.</p></details>
+    <details><summary>Prende directo en Windows</summary><p>Tocá la tecla del menú de arranque del paso 7 y elegí @NAME@. Para dejarlo fijo, ponelo primero en el orden de arranque de la BIOS. Una actualización de Windows puede cambiar ese orden.</p></details>
+    <details><summary>La pantalla queda negra al arrancar</summary><p>Esperá un minuto. Si no cambia, reiniciá y elegí «@NAME@, rescate» en el menú.</p></details>
     <details><summary>Una actualización rompió algo</summary><p>Reiniciá, entrá en «Copias anteriores» y elegí la última que andaba. Tus archivos personales no cambian.</p></details>
     <details><summary>La hora de Windows quedó corrida</summary><p>Linux guarda la hora en UTC y Windows no. Corré esto en Windows, en PowerShell como administrador, y reiniciá:</p>
       <figure class="orden"><figcaption>PowerShell como administrador</figcaption><pre><code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f</code></pre></figure></details>
-    <details><summary>Quiero sacar Metal OS</summary><p>Desde Windows, abrí «Administración de discos» y borrá solo las dos particiones de Metal OS: la de 4 GB y la del sistema. Después agrandá Windows. No borres la partición EFI de Windows, que es más chica, porque dejaría de arrancar.</p></details>
+    <details><summary>Quiero sacar @NAME@</summary><p>Desde Windows, abrí «Administración de discos» y borrá solo las dos particiones de @NAME@: la de 4 GB y la del sistema. Después agrandá Windows. No borres la partición EFI de Windows, que es más chica, porque dejaría de arrancar.</p></details>
   </div>
 </section>
 
 <section class="final">
   <h2>Listo.<br>A jugar.</h2>
-  <p>Cuando salga la primera versión, la descarga va a estar acá. Mientras tanto, <a href="https://github.com/rponfee/metal-os">seguila en GitHub</a>.</p>
+  <p>Cuando salga la primera versión, la descarga va a estar acá. Mientras tanto, <a href="@REPO_URL@">seguila en GitHub</a>.</p>
 </section>
 </main>
 
-<footer><p>Metal OS es un proyecto independiente, basado en Arch Linux. No está afiliado a Arch Linux, KDE, Valve, Microsoft ni NVIDIA.</p></footer>
+<footer><p>@NAME@ es un proyecto independiente, basado en Arch Linux. No está afiliado a Arch Linux, KDE, Valve, Microsoft ni NVIDIA.</p></footer>
 
 <script>
 {
@@ -738,15 +738,16 @@ const vista = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersect
 todos('[data-ver]').forEach(f => vista.observe(f));
 
 /* ---------- Bocetos que se pueden tocar ---------- */
+const NOMBRE = $('.logo').getAttribute('aria-label');
 const mil = n => n.toLocaleString('es-AR', { useGrouping: 'always' });
 $('#discos').onchange = e => $('#disco-dice').textContent = +e.target.value
   ? 'Está vacío: es lo más seguro. El disco con Windows ni se toca.'
-  : 'Tiene Windows. Podés instalar Metal OS al lado, achicándolo.';
+  : `Tiene Windows. Podés instalar ${NOMBRE} al lado, achicándolo.`;
 $('#reparto').oninput = e => {
   const m = +e.target.value, w = 1000 - m;
   $('#r-w').style.flexGrow = w; $('#r-m').style.flexGrow = m;
-  $('#r-m').textContent = m < 150 ? '' : 'Metal OS';
-  $('#r-dice').textContent = `Windows pasa de 1.000 a ${mil(w)} GB. Metal OS usa ${m} GB: 4 para arrancar y ${m - 4} para el sistema.`;
+  $('#r-m').textContent = m < 150 ? '' : NOMBRE;
+  $('#r-dice').textContent = `Windows pasa de 1.000 a ${mil(w)} GB. ${NOMBRE} usa ${m} GB: 4 para arrancar y ${m - 4} para el sistema.`;
   $('#res-1').textContent = `SSD NVMe 1: Windows se achica de 1.000 a ${mil(w)} GB.`;
 };
 $('#estilos').onchange = e => $('#escritorio').dataset.e = e.target.value;
