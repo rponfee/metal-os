@@ -4,122 +4,767 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal OS: un Linux para jugar</title>
-<meta name="description" content="Metal OS es un sistema operativo gamer basado en Arch Linux. Está en desarrollo.">
+<meta name="description" content="Metal OS es un sistema operativo para jugar, basado en Arch Linux. Mirá qué va a traer y cómo se va a instalar, paso a paso.">
+<meta name="theme-color" content="#0d0e11">
+<meta property="og:title" content="Metal OS: un Linux para jugar">
+<meta property="og:description" content="Qué va a traer y cómo se va a instalar, paso a paso. En desarrollo.">
+<meta property="og:image" content="https://rponfee.github.io/metal-os/img/logo-fijo.png">
 <link rel="icon" type="image/svg+xml" href="img/icono.svg">
 <style>
-  :root {
-    --fondo: #15181c;
-    --panel: #1d2127;
-    --borde: #333a44;
-    --texto: #f1ece2;
-    --suave: #b4bac4;
-    --fuego: #ff7a0a;
-    --sangre: #c8102a;
-    --mono: ui-monospace, "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Consolas, monospace;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font: 1rem/1.6 system-ui, "Noto Sans", sans-serif;
-  }
-  main, footer { width: min(62rem, 100% - 2rem); margin-inline: auto; }
-  header { text-align: center; padding: 2.5rem 0 1rem; }
-  h1 { margin: 0; line-height: 0; }
-  h1 img { width: min(22.3125rem, 85vw); height: auto; image-rendering: pixelated; }
-  .lema { font: 700 clamp(1.25rem, 4vw, 1.75rem)/1.3 var(--mono); margin: 1.5rem 0 1rem; }
-  .estado {
-    display: inline-block;
-    margin: 0;
-    padding: .5rem 1rem;
-    border: 3px solid var(--fuego);
-    color: var(--fuego);
-    font: 700 .95rem var(--mono);
-  }
-  h2 {
-    margin: 3.5rem 0 1.25rem;
-    padding-bottom: .4rem;
-    border-bottom: 3px solid var(--sangre);
-    font: 700 1.3rem var(--mono);
-    text-transform: uppercase;
-  }
-  .funciones {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: 1rem;
-    padding: 0;
-    list-style: none;
-  }
-  .funciones li {
-    background: var(--panel);
-    border: 3px solid var(--borde);
-    box-shadow: 6px 6px 0 #0b0d0f;
-    padding: 1rem 1.25rem;
-    color: var(--suave);
-  }
-  .funciones strong { display: block; color: var(--fuego); font-family: var(--mono); }
-  .tabla { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; background: var(--panel); }
-  th, td { padding: .6rem .8rem; border: 1px solid var(--borde); text-align: left; vertical-align: top; }
-  thead th { color: var(--fuego); font-family: var(--mono); }
-  .nota { color: var(--suave); font-size: .9rem; }
-  footer {
-    margin-top: 4rem;
-    padding: 1.5rem 0 2.5rem;
-    border-top: 1px solid var(--borde);
-    color: var(--suave);
-    font-size: .85rem;
-    text-align: center;
-  }
+@font-face { font-family: Fragua; src: url("data:font/ttf;base64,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") format("truetype"); }
+
+/* Los colores salen del logo. Fragua es propia (brand/fuente) y se ve nítida en múltiplos de 10 px. */
+:root {
+  color-scheme: dark;
+  --noche: #0d0e11;
+  --chapa: #15181c;
+  --acero: #22272e;
+  --borde: #3d4550;
+  --hueso: #efdcb0;
+  --texto: #f3ecdd;
+  --gris: #b5bac2;
+  --fuego: #ff7a0a;
+  --llama: #ffb21a;
+  --brasa: #e0430c;
+  --sangre: #c9102a;
+  --tinta: #16060a;
+  --titulo: Fragua, "Noto Sans", system-ui, sans-serif;
+  --mono: Hack, ui-monospace, "DejaVu Sans Mono", Consolas, monospace;
+  --margen: max(16px, 4vw);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--noche); scroll-padding-top: 76px; scroll-behavior: smooth; }
+body { margin: 0; color: var(--texto); font: 17px/1.6 "Noto Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; color: var(--hueso); margin: 0; text-wrap: balance; }
+h2 { font-size: 40px; line-height: 1.25; }
+h3 { font-size: 20px; line-height: 1.5; }
+p { margin: 0 0 1em; max-width: 64ch; }
+a { color: var(--llama); text-underline-offset: 3px; }
+strong { color: var(--hueso); }
+:focus-visible { outline: 3px solid var(--llama); outline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+code { font-family: var(--mono); font-size: .88em; color: var(--llama); overflow-wrap: anywhere; }
+#fuego { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; pointer-events: none; }
+
+/* Barra de arriba */
+.barra-sup {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 24px;
+  height: 60px; padding: 0 var(--margen);
+  background: var(--noche); border-bottom: 4px solid var(--acero);
+}
+.barra-sup img { display: block; width: 40px; height: 40px; }
+.barra-sup nav { display: flex; gap: 24px; margin-right: auto; }
+.barra-sup nav a { color: var(--texto); text-decoration: none; padding: 10px 0; }
+.barra-sup nav a:hover { color: var(--llama); text-decoration: underline; }
+.boton {
+  min-height: 44px; padding: 0 16px; cursor: pointer;
+  background: var(--acero); border: 0; color: var(--texto);
+  box-shadow: inset 0 0 0 2px var(--borde);
+}
+.boton:hover { box-shadow: inset 0 0 0 2px var(--fuego); }
+
+/* Portada: pantalla de título */
+.portada {
+  --k: 3;
+  min-height: calc(100svh - 60px);
+  display: grid; place-content: center; justify-items: center; gap: 28px;
+  padding: 24px var(--margen) 48px;
+}
+.logo {
+  width: calc(102px * var(--k)); height: calc(103px * var(--k));
+  background: url("img/logo-hoja.png") 0 0 / calc(2448px * var(--k)) 100% no-repeat;
+  image-rendering: pixelated;
+  animation: calavera 1.92s steps(24) infinite;
+}
+@keyframes calavera { to { background-position-x: calc(-2448px * var(--k)); } }
+.menu { width: min(520px, 100vw - 32px); background: var(--chapa); box-shadow: 0 0 0 4px var(--tinta), 0 0 0 8px var(--borde); padding: 24px; }
+.menu h2 { font-size: 30px; }
+.menu p { margin: 8px 0 16px; color: var(--gris); }
+.menu ul { list-style: none; margin: 0 -24px -12px; padding: 0; }
+.menu li a {
+  display: block; padding: 10px 24px 10px 52px; position: relative;
+  font-family: var(--titulo); font-size: 20px; line-height: 1.4; color: var(--texto); text-decoration: none;
+}
+.menu li a::before {
+  content: ""; position: absolute; left: 24px; top: 50%; width: 12px; height: 20px; margin-top: -10px;
+  background: currentColor; clip-path: polygon(0 0, 33% 0, 33% 20%, 66% 20%, 66% 40%, 100% 40%, 100% 60%, 66% 60%, 66% 80%, 33% 80%, 33% 100%, 0 100%);
+  opacity: 0;
+}
+.menu li a:hover, .menu li a:focus-visible, .menu ul:not(:hover):not(:focus-within) li:first-child a { background: var(--fuego); color: var(--tinta); }
+.menu li a:hover::before, .menu li a:focus-visible::before, .menu ul:not(:hover):not(:focus-within) li:first-child a::before { opacity: 1; animation: titila 1s steps(2, jump-none) infinite; }
+@keyframes titila { from { opacity: 1; } to { opacity: .15; } }
+@media (min-width: 900px) {
+  .portada { grid-template-columns: auto minmax(0, 520px); align-items: center; gap: 56px; --k: 4; }
+  .menu h2 { font-size: 40px; }
+}
+@media (min-width: 1240px) and (min-height: 760px) { .portada { --k: 6; gap: 88px; } }
+@media (min-width: 600px) and (max-width: 1239px) and (min-height: 940px) { .portada { grid-template-columns: minmax(0, 520px); gap: 40px; --k: 5; } }
+@media (min-width: 900px) and (max-height: 620px) { .portada { --k: 3; } }
+
+/* Losas de contenido: tapan el fuego para que se lea bien */
+.losa { background: var(--chapa); width: min(1200px, 100%); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--margen); }
+@media (min-width: 900px) { .losa { width: min(1200px, 100% - 2 * clamp(24px, 6vw, 140px)); padding-inline: clamp(32px, 4vw, 64px); } }
+.hueco { height: clamp(140px, 26vh, 260px); }
+.bajada { margin-top: 14px; font-size: 19px; color: var(--gris); }
+
+/* Qué va a traer */
+.versiones { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); column-gap: 56px; }
+.versiones li { display: grid; grid-template-columns: 84px 1fr; padding: 18px 0; border-top: 2px solid var(--acero); }
+.versiones b { font: 400 20px/1.4 var(--titulo); color: var(--fuego); }
+.versiones p { margin: 4px 0 0; color: var(--gris); }
+
+/* Guía: la mecha se quema a medida que bajás */
+.aviso { margin: 28px 0 0; padding: 16px 20px; background: #35110f; color: var(--texto); max-width: none; }
+.guia { --eje: 22px; position: relative; margin-top: 48px; padding-left: 68px; }
+.mecha { position: absolute; left: var(--eje); top: 0; bottom: 0; width: 8px; margin-left: -4px; background: repeating-linear-gradient(#8a6a4a 0 8px, #6e4034 8px 16px); }
+.mecha i { position: absolute; inset: 0 0 auto; height: var(--p, 0px); background: var(--tinta); }
+.mecha b {
+  position: absolute; left: 50%; top: var(--p, 0px); width: 4px; height: 4px; margin: -2px; color: var(--llama); background: #fffbd0;
+  box-shadow: 4px 0, -4px 0, 0 4px, 0 -4px, 8px 0 var(--fuego), -8px 0 var(--fuego), 0 8px var(--fuego), 0 -8px var(--fuego), 8px -12px var(--brasa), -12px -8px var(--brasa);
+  animation: chispa .32s steps(2, jump-none) infinite; z-index: 1;
+}
+@keyframes chispa { to { box-shadow: 4px 4px, -4px -4px, -4px 4px, 4px -4px, 12px 4px var(--fuego), -12px -4px var(--fuego), -4px 12px var(--fuego), 4px -16px var(--fuego), -8px -16px var(--brasa), 16px -8px var(--brasa); } }
+.parte { font-size: 30px; line-height: 1.4; padding: 40px 0 8px; }
+.parte:first-of-type { padding-top: 0; }
+.pasos { list-style: none; margin: 0; padding: 0; }
+.paso { position: relative; padding: 32px 0; display: grid; gap: 24px; }
+.paso + .paso { border-top: 2px solid var(--acero); }
+.num {
+  position: absolute; left: -68px; top: 26px; width: 44px; height: 44px; z-index: 2;
+  display: grid; place-content: center; font: 400 20px/1 var(--titulo); padding-top: 2px;
+  background: var(--acero); color: var(--gris); box-shadow: 0 0 0 4px var(--chapa);
+}
+.quemado .num { background: var(--fuego); color: var(--tinta); }
+.dicho h3 { margin-bottom: 10px; }
+.dicho p:last-child, .dicho ul:last-child { margin-bottom: 0; }
+.dicho ul { margin: 0 0 1em; padding-left: 1.1em; }
+.dicho li::marker { color: var(--fuego); }
+.ojo { color: var(--llama); }
+@media (min-width: 1000px) {
+  .paso { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 48px; align-items: start; }
+  .guia { padding-left: 84px; }
+  .num { left: -84px; }
+}
+@media (max-width: 520px) {
+  h2 { font-size: 30px; }
+  .guia { --eje: 14px; padding-left: 40px; }
+  .num { left: -40px; width: 30px; height: 30px; top: 31px; }
+  .parte { font-size: 20px; }
+  .barra-sup { gap: 16px; } .barra-sup nav { gap: 16px; } .solo-ancho { display: none; }
+}
+
+/* Tablas y comandos */
+.rollo { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 2px solid var(--acero); }
+thead th { color: var(--fuego); font-weight: 600; }
+tbody th { color: var(--hueso); font-weight: 600; }
+.orden { background: var(--noche); margin: 0 0 16px; }
+.orden:last-child { margin: 0; }
+.orden figcaption { display: flex; justify-content: space-between; align-items: center; padding-left: 16px; background: var(--acero); font-size: 15px; color: var(--gris); }
+.orden pre { margin: 0; padding: 16px; overflow-x: auto; }
+.orden code { overflow-wrap: normal; font-size: 15px; }
+
+/* Bocetos del sistema */
+.boceto { margin: 0; background: var(--noche); box-shadow: 0 0 0 4px var(--borde); font-size: 15.5px; line-height: 1.45; }
+.boceto > figcaption { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--acero); color: var(--hueso); font-weight: 600; }
+.boceto > figcaption img { width: 24px; height: 24px; }
+.boceto > figcaption span { margin-left: auto; font-weight: 400; font-size: 14px; color: var(--gris); }
+.panta { padding: 18px; }
+.panta p { margin: 14px 0 0; color: var(--gris); }
+.panta p:first-child { margin-top: 0; }
+.fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr)); gap: 10px; }
+.ficha { display: block; padding: 12px; background: var(--acero); color: var(--gris); font-size: 14.5px; }
+.ficha b { display: block; color: var(--texto); font-size: 15.5px; }
+.ficha.si, label.ficha:has(:checked) { background: #3a1c08; box-shadow: inset 0 0 0 2px var(--fuego); }
+label.ficha { cursor: pointer; position: relative; }
+label.ficha:hover { box-shadow: inset 0 0 0 2px var(--borde); }
+label.ficha:has(:checked):hover { box-shadow: inset 0 0 0 2px var(--fuego); }
+label.ficha:has(:focus-visible) { outline: 3px solid var(--llama); outline-offset: 2px; }
+label.ficha input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pila { display: grid; gap: 10px; }
+.ficha.no { opacity: .7; }
+.chequeo { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--gris); }
+.chequeo li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--llama); vertical-align: 1px; }
+.disco { display: flex; height: 44px; margin-top: 6px; font-size: 14px; line-height: 1.2; }
+.disco i { font-style: normal; display: grid; place-content: center; text-align: center; overflow: hidden; white-space: nowrap; color: var(--tinta); transition: flex-grow .12s steps(3); }
+.disco .w { background: #9fb0c4; } .disco .m { background: var(--fuego); } .disco .v { background: none; color: var(--gris); box-shadow: inset 0 0 0 2px var(--borde); }
+input[type=range] { width: 100%; height: 44px; margin: 6px 0 0; accent-color: var(--fuego); cursor: pointer; }
+.campo { display: block; margin-top: 12px; color: var(--gris); }
+.campo:first-child { margin-top: 0; }
+.campo span { display: block; margin-top: 4px; padding: 9px 12px; background: var(--acero); color: var(--texto); min-height: 42px; }
+.cursor::after { content: ""; display: inline-block; width: 8px; height: 18px; margin-left: 2px; background: var(--fuego); vertical-align: -3px; animation: titila 1s steps(2, jump-none) infinite; }
+.barra { height: 20px; background: var(--acero); padding: 4px; }
+.barra i { display: block; height: 12px; background: repeating-linear-gradient(90deg, var(--fuego) 0 12px, var(--chapa) 12px 16px); }
+.tareas { list-style: none; margin: 16px 0 0; padding: 0; }
+.tareas li { padding: 3px 0 3px 26px; position: relative; color: var(--gris); }
+.tareas li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; background: var(--fuego); }
+.arranque { font-family: var(--titulo); font-size: 20px; line-height: 1.3; }
+.arranque div { padding: 12px; color: var(--gris); }
+.arranque div:first-child { background: var(--fuego); color: var(--tinta); }
+.con-js .ve .barra i { animation: llenar 5s steps(30) both; }
+.con-js .ve .tareas li::before { animation: prender .1s both; animation-delay: calc(var(--n) * .85s + .4s); }
+@keyframes llenar { from { width: 0; } }
+@keyframes prender { from { background: var(--acero); } }
+
+/* Mini escritorio con los siete estilos */
+.escritorio { position: relative; height: 230px; margin-bottom: 14px; overflow: hidden; background: var(--e-fondo); }
+.escritorio > * { position: absolute; transition: inset .35s steps(7), background-color .35s steps(4), border-radius .35s; }
+.escritorio { --e-fondo: #1b1012; --e-panel: #4a545f; --e-acento: #ff7a0a; --e-vent: #2a2f36; --e-r: 0px; }
+.e-v1 { inset: 14% 42% 30% 8%; background: linear-gradient(var(--e-acento) 0 14px, var(--e-vent) 14px); border-radius: var(--e-r); }
+.e-v2 { inset: 30% 10% 22% 48%; background: linear-gradient(var(--e-acento) 0 14px, var(--e-vent) 14px); border-radius: var(--e-r); box-shadow: 0 0 0 2px var(--e-fondo); }
+.e-p1 { inset: auto 0 0 0; height: 28px; background: var(--e-panel); border-radius: var(--e-r); }
+.e-p2 { inset: 100% 0 auto 0; height: 20px; background: var(--e-panel); }
+.e-ap { inset: auto auto 6px 50%; width: 88px; height: 16px; margin-left: -44px; background: repeating-linear-gradient(90deg, var(--e-acento) 0 16px, transparent 16px 24px); }
+[data-e="Clásico"] { --e-fondo: #24405a; --e-panel: #dfe3e8; --e-acento: #3f7fb5; --e-vent: #f2f4f6; --e-r: 4px; }
+[data-e="Clásico"] .e-ap { left: 50px; }
+[data-e="Dock"] { --e-fondo: #4a2a4f; --e-panel: #f0e8ee; --e-acento: #c2557f; --e-vent: #faf5f8; --e-r: 10px; }
+[data-e="Dock"] .e-p1 { inset: auto 28% 10px 28%; } [data-e="Dock"] .e-p2 { inset: 0 0 auto 0; } [data-e="Dock"] .e-ap { bottom: 16px; }
+[data-e="Mosaico"] { --e-fondo: #10201c; --e-panel: #0a1512; --e-acento: #4fb08c; --e-vent: #1b332c; }
+[data-e="Mosaico"] .e-v1 { inset: 28px 50.5% 6px 6px; } [data-e="Mosaico"] .e-v2 { inset: 28px 6px 6px 50.5%; }
+[data-e="Mosaico"] .e-p1 { bottom: -30px; } [data-e="Mosaico"] .e-p2 { inset: 0 0 auto 0; } [data-e="Mosaico"] .e-ap { bottom: -30px; }
+[data-e="Consola"] { --e-fondo: #101a3a; --e-acento: #ffb21a; --e-vent: #2b3a70; --e-r: 8px; }
+[data-e="Consola"] .e-v1 { inset: 22% 54% 26% 6%; background: var(--e-acento); } [data-e="Consola"] .e-v2 { inset: 32% 6% 26% 52%; background: var(--e-vent); }
+[data-e="Consola"] .e-p1 { bottom: -30px; } [data-e="Consola"] .e-ap { bottom: 20px; }
+[data-e="Mínimo"] { --e-fondo: #2b2b2b; --e-panel: #1c1c1c; --e-acento: #8d8d8d; --e-vent: #e8e8e8; }
+[data-e="Mínimo"] .e-p1 { height: 16px; } [data-e="Mínimo"] .e-ap { height: 8px; bottom: 4px; left: 52px; }
+[data-e="Pixel"] { --e-fondo: #5c0f12; --e-panel: #16060a; --e-acento: #ffb21a; --e-vent: #efdcb0; }
+[data-e="Pixel"] .e-v1, [data-e="Pixel"] .e-v2 { box-shadow: 0 0 0 4px #16060a, 8px 8px 0 4px #16060a; }
+.estilos { display: flex; flex-wrap: wrap; gap: 8px; }
+.estilos .ficha { padding: 10px 14px; color: var(--texto); }
+
+/* Problemas */
+details { border-top: 2px solid var(--acero); }
+details:last-of-type { border-bottom: 2px solid var(--acero); }
+summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--hueso); font-size: 18px; }
+summary:hover { color: var(--llama); }
+details > :not(summary) { margin-bottom: 18px; }
+
+/* Cierre */
+.final { min-height: 78vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 28px; padding: 80px var(--margen); }
+.final h2 { font-size: clamp(40px, 11vw, 110px); line-height: 1.1; text-shadow: 4px 0 var(--tinta), -4px 0 var(--tinta), 0 4px var(--tinta), 0 -4px var(--tinta), 4px 4px var(--tinta), -4px 4px var(--tinta), 4px -4px var(--tinta), -4px -4px var(--tinta), 0 8px var(--tinta), 4px 8px var(--tinta), -4px 8px var(--tinta); }
+.final p { margin: 0; padding: 16px 24px; background: var(--chapa); }
+footer { background: var(--noche); padding: 28px var(--margen); color: var(--gris); font-size: 15px; text-align: center; }
+footer p { margin: 0 auto; }
+
+.quieto *, .quieto *::before, .quieto *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
+<canvas id="fuego" aria-hidden="true"></canvas>
+
+<div class="barra-sup">
+  <a href="#inicio" aria-label="Ir al inicio"><img src="img/icono.svg" alt=""></a>
+  <nav aria-label="Secciones">
+    <a href="#instalar">Instalación</a>
+    <a href="#trae" class="solo-ancho">Qué trae</a>
+    <a href="#problemas">Problemas</a>
+    <a href="https://github.com/rponfee/metal-os" class="solo-ancho">Código</a>
+  </nav>
+  <button class="boton" id="pausa" type="button">Pausar</button>
+</div>
+
 <main>
-  <header>
-    <h1>
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="img/logo-fijo.png">
-        <img src="img/logo-animado.gif" width="357" height="360" alt="Metal OS">
-      </picture>
-    </h1>
-    <p class="lema">Un Linux para jugar, basado en Arch.</p>
-    <p class="estado">En desarrollo: todavía no se puede descargar</p>
-  </header>
-
-  <section aria-labelledby="t-funciones">
-    <h2 id="t-funciones">Lo que va a tener</h2>
-    <ul class="funciones">
-      <li><strong>Juegos</strong>Steam y Proton, con tres perfiles de rendimiento: Equilibrado, Juego y Extremo.</li>
-      <li><strong>A tu manera</strong>Siete estilos y todo el aspecto guardado en un solo archivo, con deshacer.</li>
-      <li><strong>Volver atrás</strong>Una copia del sistema antes de cada actualización, para recuperarlo si algo falla.</li>
-      <li><strong>Actualizaciones probadas</strong>Cada dos semanas, se bajan de fondo y nunca mientras jugás.</li>
-      <li><strong>Instalación clara</strong>Ves cómo va a quedar el disco antes de que se escriba nada.</li>
-      <li><strong>Sin telemetría</strong>No manda tus datos a ningún lado.</li>
+<header class="portada" id="inicio">
+  <h1 class="logo" role="img" aria-label="Metal OS"></h1>
+  <div class="menu">
+    <h2>Un Linux para jugar</h2>
+    <p>Basado en Arch. Está en desarrollo y todavía no se puede descargar.</p>
+    <ul>
+      <li><a href="#instalar">Cómo se instala</a></li>
+      <li><a href="#paso-1">¿Anda en mi PC?</a></li>
+      <li><a href="#trae">Qué va a traer</a></li>
+      <li><a href="https://github.com/rponfee/metal-os">Ver el código</a></li>
     </ul>
-  </section>
+  </div>
+</header>
 
-  <section aria-labelledby="t-requisitos">
-    <h2 id="t-requisitos">Requisitos previstos</h2>
-    <div class="tabla">
-      <table>
-        <thead>
-          <tr><th scope="col">Parte</th><th scope="col">Mínimo</th><th scope="col">Recomendado</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Procesador</th><td>64 bits</td><td>6 núcleos, x86-64-v3</td></tr>
-          <tr><th scope="row">Memoria</th><td>4 GB</td><td>16 GB</td></tr>
-          <tr><th scope="row">Disco</th><td>40 GB</td><td>SSD de 120 GB</td></tr>
-          <tr><th scope="row">Video</th><td>NVIDIA GTX 16 o RTX 20 en adelante, o AMD o Intel con Vulkan</td><td>NVIDIA RTX 30 o AMD RX 6000 en adelante</td></tr>
-          <tr><th scope="row">Arranque</th><td colspan="2">UEFI, con Secure Boot apagado para instalar</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="nota">Todavía no se probaron. Pueden cambiar antes de la primera versión.</p>
-  </section>
+<section class="losa" id="trae">
+  <h2>Qué va a traer</h2>
+  <p class="bajada">Cada función llega en una versión. Este es el plan hasta la 1.0.</p>
+  <ul class="versiones">
+    <li><b>0.4</b><div><h3>Escritorio</h3><p>KDE Plasma, oscuro y ordenado, con Discover para instalar apps.</p></div></li>
+    <li><b>0.5</b><div><h3>A tu manera</h3><p>Siete estilos y un solo archivo para todo. Podés deshacer hasta 50 cambios.</p></div></li>
+    <li><b>0.5</b><div><h3>Instalador claro</h3><p>Ves el antes y el después del disco. No escribe nada hasta que confirmás.</p></div></li>
+    <li><b>0.6</b><div><h3>Drivers solos</h3><p>Reconoce tu placa de video y deja puesto el driver que va.</p></div></li>
+    <li><b>0.6</b><div><h3>Juegos</h3><p>Steam y Proton, con perfiles Equilibrado, Juego y Extremo.</p></div></li>
+    <li><b>0.8</b><div><h3>Actualizaciones</h3><p>Probadas y cada dos semanas. Se bajan de fondo, nunca mientras jugás.</p></div></li>
+    <li><b>0.8</b><div><h3>Volver atrás</h3><p>Guarda una copia del sistema antes de cada cambio. Tus archivos no se tocan.</p></div></li>
+    <li><b>1.0</b><div><h3>Sin telemetría</h3><p>No manda tus datos a ningún lado. Firewall prendido de fábrica.</p></div></li>
+  </ul>
+</section>
+
+<div class="hueco"></div>
+
+<section class="losa" id="instalar">
+  <h2>Instalación paso a paso</h2>
+  <p class="bajada">Desde revisar la PC hasta abrir el primer juego, en 17 pasos.</p>
+  <p class="aviso"><strong>Así va a ser.</strong> Metal OS todavía no existe para descargar. Las pantallas son bocetos con datos de ejemplo y pueden cambiar.</p>
+
+  <div class="guia" id="guia">
+    <div class="mecha" aria-hidden="true"><i></i><b></b></div>
+
+    <h3 class="parte">Antes de empezar</h3>
+    <ol class="pasos">
+      <li class="paso" id="paso-1">
+        <span class="num" aria-hidden="true">1</span>
+        <div class="dicho">
+          <h3>Fijate si tu PC sirve</h3>
+          <p>Lo único que no se negocia es que arranque en modo <strong>UEFI</strong>. En Windows abrí <code>msinfo32</code> y buscá «Modo de BIOS»: tiene que decir UEFI.</p>
+          <p>Las NVIDIA GTX 10 y anteriores van a usar el driver libre, que rinde menos: Arch ya no trae el oficial para esas placas.</p>
+        </div>
+        <div class="rollo"><table>
+          <thead><tr><th scope="col">Parte</th><th scope="col">Mínimo</th><th scope="col">Recomendado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Procesador</th><td>64 bits</td><td>6 núcleos, x86-64-v3</td></tr>
+            <tr><th scope="row">Memoria</th><td>4 GB</td><td>16 GB</td></tr>
+            <tr><th scope="row">Disco</th><td>40 GB libres</td><td>120 GB en SSD</td></tr>
+            <tr><th scope="row">Video</th><td>GTX 16, RTX 20, o AMD o Intel con Vulkan</td><td>RTX 30 o RX 6000 en adelante</td></tr>
+            <tr><th scope="row">USB</th><td>8 GB, se borra entero</td><td>8 GB o más</td></tr>
+          </tbody>
+        </table></div>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">2</span>
+        <div class="dicho">
+          <h3>Guardá tus archivos</h3>
+          <p>Copiá lo importante a otro disco o a la nube. Achicar una partición siempre tiene riesgo, aunque el instalador avise y revise todo.</p>
+        </div>
+        <div class="dicho">
+          <p><strong>Si usás Windows, anotá tu clave de BitLocker.</strong> Windows te la puede pedir después de tocar la BIOS. Está en tu cuenta de Microsoft, en <a href="https://account.microsoft.com/devices/recoverykey">claves de recuperación</a>.</p>
+          <p>Guardala en papel o en el celular, no en la misma PC.</p>
+        </div>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">3</span>
+        <div class="dicho">
+          <h3>Prepará Windows</h3>
+          <p>Salteá este paso si no tenés Windows o si lo vas a borrar.</p>
+          <ul>
+            <li>Desactivá BitLocker: Configuración, Privacidad y seguridad, Cifrado de dispositivo. Esperá a que termine.</li>
+            <li>Apagá el inicio rápido con el comando de al lado. Si no, Windows deja el disco a medio cerrar.</li>
+            <li>Apagá la PC desde el menú, sin suspender.</li>
+          </ul>
+        </div>
+        <figure class="orden"><figcaption>PowerShell como administrador</figcaption><pre><code>powercfg /H off</code></pre></figure>
+      </li>
+    </ol>
+
+    <h3 class="parte">Armar el USB</h3>
+    <ol class="pasos" start="4">
+      <li class="paso">
+        <span class="num" aria-hidden="true">4</span>
+        <div class="dicho">
+          <h3>Bajá la ISO y comprobala</h3>
+          <p>El enlace va a estar en esta página cuando salga la primera versión. No la bajes de otro lado.</p>
+          <p>Corré el comando de tu sistema y compará el resultado con el <strong>SHA-256</strong> publicado. Si cambia una sola letra, borrala y bajala de nuevo.</p>
+        </div>
+        <div>
+          <figure class="orden"><figcaption>Windows, en PowerShell</figcaption><pre><code>Get-FileHash .\metal-os.iso</code></pre></figure>
+          <figure class="orden"><figcaption>Linux, en la terminal</figcaption><pre><code>sha256sum metal-os.iso</code></pre></figure>
+        </div>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">5</span>
+        <div class="dicho">
+          <h3>Grabá el USB</h3>
+          <p>Copiar el archivo no alcanza: hay que grabarlo con un programa.</p>
+          <ul>
+            <li><strong>Windows:</strong> Rufus. Si pregunta cómo escribir, elegí «imagen DD».</li>
+            <li><strong>Linux:</strong> KDE ISO Image Writer o balenaEtcher.</li>
+          </ul>
+          <p class="ojo">Revisá dos veces que esté elegido el USB. Se borra todo lo que tiene.</p>
+        </div>
+        <figure class="boceto" data-ver><figcaption><img src="img/icono.svg" alt="">Grabando el USB<span>Boceto</span></figcaption>
+          <div class="panta"><p>metal-os.iso → USB de 8 GB</p><div class="barra" style="margin-top:14px"><i></i></div><p>No lo saques hasta que diga «Listo».</p></div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">6</span>
+        <div class="dicho">
+          <h3>Acomodá la BIOS</h3>
+          <p>Reiniciá y tocá <strong>Supr</strong> o <strong>F2</strong> varias veces apenas prende. Dejá estas opciones así, y guardá con F10.</p>
+          <p>Secure Boot va apagado porque el USB no está firmado.</p>
+        </div>
+        <div class="rollo"><table>
+          <thead><tr><th scope="col">Opción</th><th scope="col">Cómo dejarla</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Modo de arranque</th><td>UEFI. Si aparece «CSM» o «Legacy», apagado</td></tr>
+            <tr><th scope="row">Secure Boot</th><td>Apagado</td></tr>
+            <tr><th scope="row">TPM</th><td>Como está</td></tr>
+            <tr><th scope="row">Llaves de Secure Boot</th><td>No las borres</td></tr>
+          </tbody>
+        </table></div>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">7</span>
+        <div class="dicho">
+          <h3>Arrancá desde el USB</h3>
+          <p>Con el USB puesto, prendé la PC y tocá la tecla del menú de arranque. Elegí la entrada que diga <strong>UEFI</strong> y el nombre de tu USB.</p>
+          <p>La tecla puede cambiar según el modelo. Si no funciona, buscá «boot menu» y el nombre de tu placa.</p>
+        </div>
+        <div class="rollo"><table>
+          <thead><tr><th scope="col">Marca</th><th scope="col">Tecla</th><th scope="col">Marca</th><th scope="col">Tecla</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ASRock</th><td>F11</td><th scope="row">Dell</th><td>F12</td></tr>
+            <tr><th scope="row">ASUS</th><td>F8 o Esc</td><th scope="row">HP</th><td>F9</td></tr>
+            <tr><th scope="row">Gigabyte</th><td>F12</td><th scope="row">Lenovo</th><td>F12</td></tr>
+            <tr><th scope="row">MSI</th><td>F11</td><th scope="row">Acer</th><td>F12</td></tr>
+          </tbody>
+        </table></div>
+      </li>
+    </ol>
+
+    <h3 class="parte">Instalar</h3>
+    <ol class="pasos" start="8">
+      <li class="paso">
+        <span class="num" aria-hidden="true">8</span>
+        <div class="dicho">
+          <h3>Probalo o instalalo</h3>
+          <p><strong>Probar</strong> lo usa desde el USB y no toca el disco. Sirve para ver si andan la pantalla, el sonido y el Wi-Fi.</p>
+          <p>Abajo aparece un chequeo de tu PC. Si todo está bien, tocá <strong>Instalar</strong>. No hace falta internet.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Bienvenido a Metal OS<span>Boceto</span></figcaption>
+          <div class="panta">
+            <div class="fila"><span class="ficha si"><b>Instalar</b>En este disco o en otro</span><span class="ficha"><b>Probar</b>No toca nada</span><span class="ficha"><b>Internet</b>Cable o Wi-Fi</span><span class="ficha"><b>Idioma</b>Español</span></div>
+            <ul class="chequeo"><li>UEFI</li><li>16 GB de RAM</li><li>Placa de video</li><li>2 discos</li><li>Secure Boot apagado</li></ul>
+          </div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">9</span>
+        <div class="dicho">
+          <h3>Elegí idioma y teclado</h3>
+          <p>Vienen puestos español, hora de Buenos Aires y teclado latinoamericano. Cambialos si estás en otro lado.</p>
+          <p>Probá la <strong>ñ</strong>, los acentos y los símbolos de tu contraseña en el campo de prueba.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Idioma y teclado<span>Boceto</span></figcaption>
+          <div class="panta"><div class="campo">Idioma<span>Español (Argentina)</span></div><div class="campo">Teclado<span>Latinoamericano</span></div><div class="campo">Probalo acá<span class="cursor" id="tipeo">Ñandú, ¿cómo estás? @#$</span></div></div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">10</span>
+        <div class="dicho">
+          <h3>Elegí el disco</h3>
+          <p>Hay una tarjeta por disco, con el tamaño y lo que tiene adentro. Si hay más de uno, ninguno viene elegido, para que no te confundas.</p>
+          <p>Un segundo disco vacío es lo más seguro. Tocá las tarjetas para ver la diferencia.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">¿En qué disco lo instalamos?<span>Boceto</span></figcaption>
+          <div class="panta">
+            <div class="pila" id="discos">
+              <label class="ficha"><input type="radio" name="disco" value="0"><b>SSD NVMe 1, de 1 TB</b><span class="disco"><i class="w" style="flex-grow:1">Windows</i></span></label>
+              <label class="ficha"><input type="radio" name="disco" value="1"><b>SSD SATA 2, de 500 GB</b><span class="disco"><i class="v" style="flex-grow:1">Vacío</i></span></label>
+              <span class="ficha no"><b>USB de instalación</b>No se puede elegir</span>
+            </div>
+            <p id="disco-dice" aria-live="polite">Elegí un disco para seguir.</p>
+          </div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">11</span>
+        <div class="dicho">
+          <h3>Decidí cómo usarlo</h3>
+          <p>Si querés conservar Windows, elegí <strong>Al lado de otro sistema</strong>. Si ese modo no aparece, achicá Windows desde «Administración de discos» y usá <strong>Espacio libre</strong>.</p>
+          <p class="ojo">Disco entero borra todo ese disco. Por eso te pide escribir su nombre.</p>
+        </div>
+        <div class="rollo"><table>
+          <thead><tr><th scope="col">Modo</th><th scope="col">Cuándo conviene</th><th scope="col">Qué borra</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Al lado</th><td>Querés conservar lo que hay</td><td>Nada, achica</td></tr>
+            <tr><th scope="row">Espacio libre</th><td>Ya dejaste lugar sin usar</td><td>Nada</td></tr>
+            <tr><th scope="row">Disco entero</th><td>Está vacío o no te importa</td><td>Todo ese disco</td></tr>
+            <tr><th scope="row">Manual</th><td>Querés decidir cada partición</td><td>Lo que marques</td></tr>
+          </tbody>
+        </table></div>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">12</span>
+        <div class="dicho">
+          <h3>Repartí el espacio</h3>
+          <p>Mové el control y mirá cómo queda. Lo mínimo son 40 GB. Para jugar, pensá en 250 GB o más.</p>
+          <p>Metal OS crea dos particiones propias: 4 GB para arrancar y el resto para el sistema. No usa la partición de arranque de Windows.</p>
+          <p>En modo manual, un botón arma este mismo reparto.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">¿Cuánto le das a Metal OS?<span>Boceto</span></figcaption>
+          <div class="panta">
+            <span>Antes</span><div class="disco"><i class="w" style="flex-grow:1">Windows, 1.000 GB</i></div>
+            <p>Después</p><div class="disco"><i class="w" id="r-w" style="flex-grow:750">Windows</i><i class="m" id="r-m" style="flex-grow:250">Metal OS</i></div>
+            <input type="range" id="reparto" min="40" max="517" value="250" aria-label="Gigas para Metal OS">
+            <p id="r-dice">Windows pasa de 1.000 a 750 GB. Metal OS usa 250 GB: 4 para arrancar y 246 para el sistema.</p>
+          </div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">13</span>
+        <div class="dicho">
+          <h3>Elegí qué instalar y tu usuario</h3>
+          <p><strong>Gamer</strong> viene marcado. Lo que necesite internet queda anotado y se baja en el primer inicio.</p>
+          <p>Después poné tu nombre, una contraseña y un nombre para la PC. La contraseña no se puede recuperar: anotala.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Qué instalar<span>Boceto</span></figcaption>
+          <div class="panta">
+            <div class="fila">
+              <label class="ficha"><input type="radio" name="que"><b>Esencial</b>Solo el sistema</label>
+              <label class="ficha"><input type="radio" name="que" checked><b>Gamer</b>Con Steam y Proton</label>
+              <label class="ficha"><input type="radio" name="que"><b>Creador</b>Con apps para crear</label>
+            </div>
+            <div class="campo">Tu nombre<span>Alex</span></div><div class="campo">Contraseña<span>••••••••••</span></div>
+          </div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">14</span>
+        <div class="dicho">
+          <h3>Revisá y confirmá</h3>
+          <p>Hasta acá no se escribió nada en el disco. Leé el resumen entero: dice qué se achica, qué se crea y qué se borra.</p>
+          <p>Si algo no te cierra, tocá <strong>Atrás</strong>. Después de tocar Instalar no se puede cancelar sin riesgo.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Última revisión<span>Boceto</span></figcaption>
+          <div class="panta">
+            <ul class="tareas">
+              <li id="res-1">SSD NVMe 1: Windows se achica de 1.000 a 750 GB.</li>
+              <li>Se crean 2 particiones para Metal OS.</li>
+              <li><strong>No se borra ninguna partición.</strong></li>
+              <li>SSD SATA 2: no se toca.</li>
+            </ul>
+          </div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">15</span>
+        <div class="dicho">
+          <h3>Esperá y sacá el USB</h3>
+          <p>No apagues la PC. Si es una notebook, dejala enchufada.</p>
+          <p>Cuando termine, tocá <strong>Reiniciar</strong> y sacá el USB cuando la pantalla se ponga negra.</p>
+        </div>
+        <figure class="boceto" data-ver><figcaption><img src="img/icono.svg" alt="">Instalando<span>Boceto</span></figcaption>
+          <div class="panta"><div class="barra"><i></i></div>
+            <ul class="tareas"><li style="--n:0">Preparar el disco</li><li style="--n:1">Copiar el sistema</li><li style="--n:2">Poner el driver de tu placa</li><li style="--n:3">Crear tu usuario</li><li style="--n:4">Guardar la primera copia</li></ul>
+          </div>
+        </figure>
+      </li>
+    </ol>
+
+    <h3 class="parte">Primer inicio</h3>
+    <ol class="pasos" start="16">
+      <li class="paso">
+        <span class="num" aria-hidden="true">16</span>
+        <div class="dicho">
+          <h3>Elegí con qué arrancar</h3>
+          <p>Al prender aparece este menú. Si no tocás nada, entra a Metal OS.</p>
+          <p>El de rescate usa otro kernel, por si el principal falla. Las copias anteriores te devuelven el sistema como estaba antes de un cambio.</p>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Menú de arranque<span>Boceto</span></figcaption>
+          <div class="panta arranque"><div>Metal OS</div><div>Metal OS, rescate</div><div>Copias anteriores</div><div>Windows</div></div>
+        </figure>
+      </li>
+
+      <li class="paso">
+        <span class="num" aria-hidden="true">17</span>
+        <div class="dicho">
+          <h3>Seguí el asistente</h3>
+          <p>Son siete pantallas y todas se pueden saltear:</p>
+          <ul>
+            <li>Internet</li>
+            <li>Pantallas: resolución, Hz y tamaño de letra</li>
+            <li>Estilo: tocá uno para verlo acá</li>
+            <li>Placa de video: qué driver quedó</li>
+            <li>Rendimiento: Equilibrado, Juego o Extremo</li>
+            <li>Apps: Steam, navegador y lo que anotaste</li>
+            <li>Actualizaciones: horario y copias</li>
+          </ul>
+        </div>
+        <figure class="boceto"><figcaption><img src="img/icono.svg" alt="">Tu estilo<span>Boceto</span></figcaption>
+          <div class="panta">
+            <div class="escritorio" id="escritorio" data-e="Metal" aria-hidden="true"><i class="e-v1"></i><i class="e-v2"></i><i class="e-p2"></i><i class="e-p1"></i><i class="e-ap"></i></div>
+            <div class="estilos" id="estilos" role="radiogroup" aria-label="Estilo del escritorio">
+              <label class="ficha"><input type="radio" name="estilo" value="Metal" checked>Metal</label>
+              <label class="ficha"><input type="radio" name="estilo" value="Clásico">Clásico</label>
+              <label class="ficha"><input type="radio" name="estilo" value="Dock">Dock</label>
+              <label class="ficha"><input type="radio" name="estilo" value="Mosaico">Mosaico</label>
+              <label class="ficha"><input type="radio" name="estilo" value="Consola">Consola</label>
+              <label class="ficha"><input type="radio" name="estilo" value="Mínimo">Mínimo</label>
+              <label class="ficha"><input type="radio" name="estilo" value="Pixel">Pixel</label>
+            </div>
+          </div>
+        </figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div class="hueco"></div>
+
+<section class="losa" id="problemas">
+  <h2>Si algo no sale</h2>
+  <p class="bajada">Los tropiezos más comunes al instalar cualquier Linux, y cómo salir.</p>
+  <div style="margin-top:32px">
+    <details><summary>El USB no aparece en el menú de arranque</summary><p>Revisá que Secure Boot esté apagado y que CSM o Legacy también. Probá otro puerto, mejor uno de atrás de la PC. Si sigue igual, grabalo de nuevo.</p></details>
+    <details><summary>Windows me pide una clave de BitLocker</summary><p>Es normal después de cambiar la BIOS. Escribí la clave que anotaste en el paso 2. Está en tu <a href="https://account.microsoft.com/devices/recoverykey">cuenta de Microsoft</a>.</p></details>
+    <details><summary>Prende directo en Windows</summary><p>Tocá la tecla del menú de arranque del paso 7 y elegí Metal OS. Para dejarlo fijo, ponelo primero en el orden de arranque de la BIOS. Una actualización de Windows puede cambiar ese orden.</p></details>
+    <details><summary>La pantalla queda negra al arrancar</summary><p>Esperá un minuto. Si no cambia, reiniciá y elegí «Metal OS, rescate» en el menú.</p></details>
+    <details><summary>Una actualización rompió algo</summary><p>Reiniciá, entrá en «Copias anteriores» y elegí la última que andaba. Tus archivos personales no cambian.</p></details>
+    <details><summary>La hora de Windows quedó corrida</summary><p>Linux guarda la hora en UTC y Windows no. Corré esto en Windows, en PowerShell como administrador, y reiniciá:</p>
+      <figure class="orden"><figcaption>PowerShell como administrador</figcaption><pre><code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f</code></pre></figure></details>
+    <details><summary>Quiero sacar Metal OS</summary><p>Desde Windows, abrí «Administración de discos» y borrá solo las dos particiones de Metal OS: la de 4 GB y la del sistema. Después agrandá Windows. No borres la partición EFI de Windows, que es más chica, porque dejaría de arrancar.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <h2>Listo.<br>A jugar.</h2>
+  <p>Cuando salga la primera versión, la descarga va a estar acá. Mientras tanto, <a href="https://github.com/rponfee/metal-os">seguila en GitHub</a>.</p>
+</section>
 </main>
-<footer>
-  Metal OS es un proyecto independiente. No está afiliado a Arch Linux ni a Valve.
-</footer>
+
+<footer><p>Metal OS es un proyecto independiente, basado en Arch Linux. No está afiliado a Arch Linux, KDE, Valve, Microsoft ni NVIDIA.</p></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
+const raiz = document.documentElement;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+raiz.classList.add('con-js');
+
+/* ---------- Fondo: fuego simulado celda por celda, con la paleta del logo ---------- */
+const lienzo = $('#fuego'), ctx = lienzo.getContext('2d');
+const tono = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;
+const PALETA = [[.10, 0], [.22, tono(92, 15, 18)], [.38, tono(168, 30, 16)], [.55, tono(224, 67, 12)], [.8, tono(255, 122, 10)], [1, tono(255, 178, 26)], [9, tono(255, 228, 92)]];
+const LUT = new Uint32Array(256).map((_, i) => PALETA.find(p => i / 200 < p[0])[1]);
+let W = 0, H = 0, calor, frio, img, pix, chispas = [], alto = 0, meta = .5, t = 0;
+
+function medir() {
+  const c = innerWidth < 900 ? 4 : 5;              // tamaño de cada píxel del fuego
+  const w = Math.ceil(innerWidth / c), h = Math.ceil(innerHeight / c);
+  if (w === W && Math.abs(h - H) < 30) return;     // la barra del celular cambia el alto: no reiniciar
+  W = lienzo.width = w; H = lienzo.height = h;
+  calor = new Float32Array(W * H); frio = new Float32Array(W); img = ctx.createImageData(W, H); pix = new Uint32Array(img.data.buffer);
+  chispas = Array.from({ length: Math.round(W / 7) }, () => ({ y: -1 }));
+}
+
+function avanzar() {
+  t += .03;
+  alto += (meta - alto) * .06;
+  const base = (H - 1) * W, llega = Math.max(8, alto * H);
+  const viento = Math.sin(t * .35) * .08;
+  for (let x = 0; x < W; x++) calor[base + x] = .95 + Math.random() * .2;
+  const techo = Math.max(0, Math.floor(H - llega * 2.1));
+  // cada columna se enfría a su ritmo: de ahí salen las puntas largas, como en el logo
+  for (let x = 0; x < W; x++) {
+    const n = 1 - Math.abs(Math.sin(x * .1 + t * .35 + Math.sin(x * .023) * 3)), m = 1 - Math.abs(Math.sin(x * .061 - t * .22));
+    frio[x] = 1.5 / (llega * (.3 + n * n * .8 + m * .5));
+  }
+  for (let y = techo; y < H - 1; y++) for (let x = 0; x < W; x++) {
+    const r = Math.random();
+    let o = x + (r < .2 + viento ? -1 : r > .8 + viento ? 1 : 0);
+    if (o < 0) o = 0; else if (o >= W) o = W - 1;
+    const i = y * W + x, b = (y + 1) * W; // mezclar con lo de al lado y lo de antes da lenguas, no rayas
+    const v = calor[b + o] * .45 + calor[b + x] * .3 + calor[i] * .25 - Math.random() * frio[x];
+    calor[i] = v > 0 ? v : 0;
+  }
+  for (let i = 0; i < techo * W; i++) calor[i] = 0;
+  for (const c of chispas) {
+    if (c.y < 0) { if (Math.random() < .03) { c.x = Math.random() * W; c.y = H - llega * (.3 + Math.random() * .6); c.v = .5 + Math.random() * 1.1; c.f = Math.random() * 6; c.c = LUT[70 + Math.random() * 100 | 0]; c.fin = c.y - H * (.2 + Math.random() * .6); } continue; }
+    c.y -= c.v; c.x += Math.sin(t * 2 + c.f) * .5; if (c.y < c.fin) c.y = -1;
+  }
+}
+
+function pintar() {
+  for (let i = 0; i < pix.length; i++) pix[i] = LUT[calor[i] * 200 | 0];
+  for (const c of chispas) if (c.y >= 0 && c.x >= 0 && c.x < W) pix[(c.y | 0) * W + (c.x | 0)] = c.c;
+  ctx.putImageData(img, 0, 0);
+}
+
+let antes = 0, pausado = false;
+function cuadro(ahora) {
+  if (pausado || calmo.matches) return;
+  requestAnimationFrame(cuadro);
+  if (ahora - antes < 45) return;                  // unas 20 veces por segundo alcanza
+  antes = ahora; avanzar(); avanzar(); pintar();
+}
+function foto() { alto = meta; for (let i = 0; i < H * 1.8; i++) avanzar(); pintar(); }
+function prender() { calmo.matches ? foto() : requestAnimationFrame(cuadro); }
+
+addEventListener('pointermove', e => {
+  if (pausado || calmo.matches || !calor) return;
+  const x = e.clientX / innerWidth * W | 0, y = e.clientY / innerHeight * H | 0;
+  for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+    const a = x + i, b = y + j; if (a >= 0 && a < W && b >= 0 && b < H - 1 && i * i + j * j < 6) calor[b * W + a] = 1;
+  }
+}, { passive: true });
+
+const boton = $('#pausa');
+boton.hidden = calmo.matches;
+boton.onclick = () => {
+  pausado = !pausado; raiz.classList.toggle('quieto', pausado);
+  boton.textContent = pausado ? 'Animar' : 'Pausar'; if (!pausado) prender();
+};
+
+/* ---------- La mecha y la fuerza del fuego siguen el scroll ---------- */
+const guia = $('#guia'), mecha = $('.mecha'), pasos = todos('.paso'), final = $('.final');
+let pedido = false;
+function mirar() {
+  pedido = false;
+  const linea = innerHeight * .55, g = guia.getBoundingClientRect();
+  const p = Math.min(g.height, Math.max(0, linea - g.top));
+  mecha.style.setProperty('--p', p + 'px');
+  for (const s of pasos) s.classList.toggle('quemado', s.getBoundingClientRect().top + 26 < linea);
+  const cerca = 1 - Math.min(1, Math.max(0, final.getBoundingClientRect().top / innerHeight));
+  const lejos = Math.min(1, scrollY / innerHeight);
+  meta = .46 - lejos * .2 + p / g.height * .14 + cerca * .5;
+}
+const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(mirar); } };
+addEventListener('scroll', pedir, { passive: true });
+addEventListener('resize', () => { medir(); pedir(); if (pausado || calmo.matches) foto(); });
+
+/* ---------- Bocetos que se mueven al verlos ---------- */
+const vista = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ve'); vista.unobserve(e.target); } }), { threshold: .5 });
+todos('[data-ver]').forEach(f => vista.observe(f));
+
+/* ---------- Bocetos que se pueden tocar ---------- */
+const mil = n => n.toLocaleString('es-AR', { useGrouping: 'always' });
+$('#discos').onchange = e => $('#disco-dice').textContent = +e.target.value
+  ? 'Está vacío: es lo más seguro. El disco con Windows ni se toca.'
+  : 'Tiene Windows. Podés instalar Metal OS al lado, achicándolo.';
+$('#reparto').oninput = e => {
+  const m = +e.target.value, w = 1000 - m;
+  $('#r-w').style.flexGrow = w; $('#r-m').style.flexGrow = m;
+  $('#r-m').textContent = m < 150 ? '' : 'Metal OS';
+  $('#r-dice').textContent = `Windows pasa de 1.000 a ${mil(w)} GB. Metal OS usa ${m} GB: 4 para arrancar y ${m - 4} para el sistema.`;
+  $('#res-1').textContent = `SSD NVMe 1: Windows se achica de 1.000 a ${mil(w)} GB.`;
+};
+$('#estilos').onchange = e => $('#escritorio').dataset.e = e.target.value;
+
+/* ---------- Copiar comandos ---------- */
+for (const f of todos('.orden')) {
+  const b = document.createElement('button');
+  b.className = 'boton'; b.type = 'button'; b.textContent = 'Copiar';
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(f.querySelector('code').textContent); b.textContent = 'Copiado'; }
+    catch { getSelection().selectAllChildren(f.querySelector('code')); b.textContent = 'Seleccionado'; }
+    setTimeout(() => b.textContent = 'Copiar', 1600);
+  };
+  f.querySelector('figcaption').append(b);
+}
+
+medir(); mirar(); prender();
+}
+</script>
 </body>
 </html>
